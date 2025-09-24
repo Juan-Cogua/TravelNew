@@ -2,6 +2,7 @@ package model;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import Pay.PaymentMethod;
 
 public class Shedule {
     private String idReser;
@@ -10,6 +11,7 @@ public class Shedule {
     private double cosTotal;
     private List<PackOfTravel> paquetes = new ArrayList<>();
     private Customer cliente;
+    private PaymentMethod metodoPago; 
 
 
     public Shedule(String idReser, LocalDateTime dateReser, LocalDateTime dateTravel, double cosTotal) {
@@ -57,6 +59,24 @@ public class Shedule {
 
     public void setCosTotal(double cosTotal) {
         this.cosTotal = cosTotal;
+    }
+
+    // Métodos getter y setter para metodoPago
+    public PaymentMethod getMetodoPago() {
+        return metodoPago;
+    }
+
+    public void setMetodoPago(PaymentMethod metodoPago) {
+        this.metodoPago = metodoPago;
+    }
+
+    // Métodos getter y setter para cliente
+    public Customer getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Customer cliente) {
+        this.cliente = cliente;
     }
 
     //Metodos

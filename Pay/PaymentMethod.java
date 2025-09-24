@@ -37,13 +37,4 @@ public abstract class PaymentMethod {
    
     public abstract boolean procesarPago();
     
-    private PaymentMethod metodoPago;
-
-    public PaymentMethod getMetodoPago() {
-        return metodoPago;
-    }
-
-    public void setMetodoPago(PaymentMethod metodoPago) {
-        this.metodoPago = metodoPago;
-    }
 }

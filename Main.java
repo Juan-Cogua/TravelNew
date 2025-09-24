@@ -4,8 +4,8 @@ import java.util.Map;
 import model.Customer;
 import model.Shedule;
 import model.PackOfTravel;
-import model.Pay.CreditCard;
-
+import Pay.CreditCard;
+import Pay.BankTransfer;
 
 public class Main {
     public static void main(String[] args) {
@@ -59,7 +59,13 @@ public class Main {
                         java.time.LocalDate fechaViaje = fechaReserva.plusDays(10);
                         double costoTotal = 0.0;
 
-                        Shedule reserva = new Shedule(idReserva, fechaReserva, fechaViaje, costoTotal);
+                        // Cambia aquí:
+                        Shedule reserva = new Shedule(
+                            idReserva,
+                            fechaReserva.atStartOfDay(),
+                            fechaViaje.atStartOfDay(),
+                            costoTotal
+                        );
 
                         System.out.println("Seleccione paquetes por ID (escriba 'fin' para terminar):");
                         for (PackOfTravel p : PackOfTravel.getPaquetes()) {
@@ -82,6 +88,8 @@ public class Main {
                         double costo = reserva.calcularCosto();
                         reserva.setCosTotal(costo);
                         cliente.registrarReserva(reserva);
+                        // Después de crear la reserva:
+                        reserva.setCliente(cliente);
                         System.out.println("Reserva creada. Costo total: " + costo);
                         break;
                     case 4:
@@ -131,7 +139,7 @@ public class Main {
                             break;
                         }
                         Shedule reservaGuardar = cliente.getReservas().get(cliente.getReservas().size() - 1);
-                        try (java.io.FileWriter fw = new java.io.FileWriter("reservas.csv", true)) {
+                        try (java.io.FileWriter fw = new java.io.FileWriter("reservas.txt", true)) {
                             fw.write(reservaGuardar.getIdReser() + "," +
                                 cliente.getId() + "," +
                                 reservaGuardar.getDateReser() + "," +

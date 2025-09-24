@@ -1,0 +1,4 @@
+idPaquete,destino,precioBase,cantidadDisponible
+P1,París,1200.0,5
+P2,Cancún,900.0,3
+P3,Tokio,2000.0,2
